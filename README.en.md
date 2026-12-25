@@ -44,13 +44,8 @@ tools/        Script checks, render control, voice timing and release control
 docs/         Showcase page
 ```
 
-## What is not included
+## Notes
 
-- 3D models, voices, songs, videos, script-writing rules and service-specific posting code are left out. The repository therefore cannot produce an episode from start to finish.
-- `SKILL.md` and `ledger.py` were condensed or rewritten for publication. Stage definitions still refer to modules that are not published.
-- Figures on the showcase page were exported from private production records.
-- Code comments and some documents are in Chinese.
-
-## Rights
-
-The code and images are published for viewing only. No permission to reuse them is granted.
+- This is only the part that shows how the system works. Assets such as 3D models and voices, writing rules and service-specific posting code are left out.
+- `SKILL.md` and `ledger.py` were condensed or rewritten for publication.
+- Figures on the showcase page were exported from real production records.

@@ -22,7 +22,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; }
 .note, .intro, .path { color: var(--muted); }
 .note { font-size: .88rem; }
 
-.masthead { border-bottom: 1px solid var(--line); }
+.masthead { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: var(--bg); }
 .masthead .wrap { display: flex; align-items: center; gap: 12px 28px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
 #sections { display: flex; gap: 4px; }
@@ -179,6 +179,9 @@ pre { max-height: 320px; margin: 8px 0 0; padding: 12px; overflow: auto; border-
       .scroll { max-height: none; padding-right: 0; }
 }
 @media (max-width: 560px) {
+  .masthead .wrap { gap: 4px 8px; padding-block: 8px; }
+  .brand { font-size: .9rem; }
+  .language-switch button { padding: 4px 5px; font-size: .82rem; }
   #sections a { padding: 6px 9px; }
   th, td { padding-right: 14px; }
   .dialogue li { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 10px; }

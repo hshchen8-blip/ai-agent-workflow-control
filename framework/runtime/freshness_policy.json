@@ -1,0 +1,98 @@
+{
+  "policy_id": "freshness_policy_v1",
+  "contract_version": "1.0.0",
+  "description": "Deterministic freshness-to-freeze mapping for Fact Freeze runtime. Semantic materiality is an LLM/human judgment; this file only encodes the deterministic consequences of each classified status.",
+  "freshness_status_rules": {
+    "UNCHANGED": {
+      "allows_freeze": true,
+      "material_change": false,
+      "per_fact_freeze_status": "FROZEN"
+    },
+    "CONFIRMED_NEWER": {
+      "allows_freeze": true,
+      "material_change": false,
+      "per_fact_freeze_status": "FROZEN"
+    },
+    "MINOR_UPDATE": {
+      "allows_freeze": true,
+      "material_change": false,
+      "per_fact_freeze_status": "FROZEN"
+    },
+    "MATERIAL_CHANGE": {
+      "allows_freeze": false,
+      "material_change": true,
+      "per_fact_freeze_status": "STALE"
+    },
+    "UNVERIFIABLE": {
+      "allows_freeze": false,
+      "material_change": false,
+      "per_fact_freeze_status": "UNVERIFIED"
+    },
+    "SOURCE_UNAVAILABLE": {
+      "allows_freeze": false,
+      "material_change": false,
+      "per_fact_freeze_status": "UNVERIFIED"
+    },
+    "CONFLICT": {
+      "allows_freeze": false,
+      "material_change": false,
+      "per_fact_freeze_status": "NEEDS_REVIEW"
+    }
+  },
+  "criticality_blocking_rules": {
+    "CRITICAL": {
+      "UNVERIFIABLE": true,
+      "SOURCE_UNAVAILABLE": true,
+      "CONFLICT": true,
+      "MATERIAL_CHANGE": true
+    },
+    "SUPPORTING": {
+      "UNVERIFIABLE": false,
+      "SOURCE_UNAVAILABLE": false,
+      "CONFLICT": false,
+      "MATERIAL_CHANGE": true
+    },
+    "CONTEXT": {
+      "UNVERIFIABLE": false,
+      "SOURCE_UNAVAILABLE": false,
+      "CONFLICT": false,
+      "MATERIAL_CHANGE": true
+    }
+  },
+  "source_priority_order": [
+    "OFFICIAL_PRIMARY",
+    "DIRECT_PRIMARY_SOURCE",
+    "HIGH_TRUST_MEDIA",
+    "COMMUNITY",
+    "CREATOR",
+    "AGGREGATOR"
+  ],
+  "source_status_notes": {
+    "SOURCE_UNAVAILABLE": "Original source temporarily inaccessible; not equivalent to fact false.",
+    "FETCH_FAILED": "Fetch failed (403/404/timeout/encoding); not equivalent to fact false.",
+    "UNVERIFIABLE": "No sufficient evidence available to verify a script-bound claim.",
+    "CONFLICT": "Reliable sources conflict; requires human review."
+  },
+  "trigger_status_rules": {
+    "TRIGGER_INTACT": {
+      "mode": "INHERIT",
+      "blocking": false,
+      "description": "原候选事件触发仍被当前可靠证据支持；沿用 freshness 判定结果。"
+    },
+    "TRIGGER_REFINED": {
+      "mode": "INHERIT",
+      "blocking": false,
+      "description": "原事件确存在，仅时间/数字/描述更精确；沿用 freshness 判定结果（通常 CONFIRMED_NEWER / MINOR_UPDATE）。"
+    },
+    "TRIGGER_INVALIDATED": {
+      "mode": "FORCE_NEEDS_REVIEW",
+      "blocking": true,
+      "description": "原候选声称的当前事件无法成立（即便相关常青事实仍真）；禁止普通 MINOR_UPDATE 静默冻结。trigger_materiality=true 时升级为 STALE_FACTS。"
+    },
+    "TRIGGER_UNVERIFIABLE": {
+      "mode": "CRITICALITY_GATED",
+      "blocking": false,
+      "description": "无法获得足够证据确认原 Trigger 是否发生；CRITICAL 时 BLOCKED，非 CRITICAL 仅告警。"
+    }
+  }
+}

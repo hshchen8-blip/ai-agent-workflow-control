@@ -1,0 +1,32 @@
+{
+  "assessments": [
+    {
+      "fact_id": "FACT-001",
+      "freshness_status": "UNVERIFIABLE",
+      "frozen_claim": "A new Mario 3 world record was achieved and reported on YouTube",
+      "source_status": "AVAILABLE",
+      "primary_evidence_ref": "HIT-003",
+      "notes": "No materially new information found during directed check.",
+      "checked_at": "2026-08-15T07:00:00Z",
+      "trigger_status": "TRIGGER_UNVERIFIABLE",
+      "trigger_materiality": false,
+      "trigger_evidence_refs": [],
+      "trigger_reasoning_summary": "无法确认原 trigger 是否发生，且为 CRITICAL。"
+    },
+    {
+      "fact_id": "FACT-002",
+      "freshness_status": "UNCHANGED",
+      "frozen_claim": "Marvel Tōkon: Fighting Souls received a new PC patch after a badly received launch",
+      "source_status": "AVAILABLE",
+      "primary_evidence_ref": "HIT-018",
+      "notes": "No materially new information found during directed check.",
+      "checked_at": "2026-08-15T07:00:00Z",
+      "trigger_status": "TRIGGER_INTACT",
+      "trigger_materiality": false,
+      "trigger_evidence_refs": [
+        "HIT-018"
+      ],
+      "trigger_reasoning_summary": "官方确认。"
+    }
+  ]
+}

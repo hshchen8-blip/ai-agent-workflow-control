@@ -1,0 +1,91 @@
+{
+  "contract_version": "1.0.0",
+  "episode_id": "ep_real06_offline_compat",
+  "fact_freeze_id": "freeze_real06_01",
+  "revision": 1,
+  "approved_plan": {
+    "contract_version": "1.0.0",
+    "episode_id": "ep_real06_offline_compat",
+    "approved_plan_id": "plan_real06_test",
+    "revision": 1,
+    "selected_proposal_ref": "prop_real06_01",
+    "format": "DUAL_TOPIC",
+    "topics": [
+      {"candidate_id": "CAND-001", "role": "ANCHOR", "order": 1, "target_seconds": 90},
+      {"candidate_id": "CAND-002", "role": "SECONDARY", "order": 2, "target_seconds": 65}
+    ],
+    "angle": "Contrast extreme player Mainy with a launch attempting to recover through a patch",
+    "opening_hook_strategy": "Open on the Mario record's strongest immediate result before unpacking the feat",
+    "transition_strategy": "Reverse from a player controlling the game at an extreme level to a game launch struggling to restore control",
+    "duration_budget_sec": 180,
+    "approval": {
+      "decision": "APPROVED",
+      "approved_by": "TEST_FIXTURE",
+      "approved_at": "2026-08-15T06:30:00Z"
+    },
+    "plan_freeze_status": "FROZEN"
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND-001",
+      "title": "New Mario 3 world record is insane...",
+      "status": "EDITORIAL_CANDIDATE",
+      "editorial_grade": "B",
+      "editorial_pass": true,
+      "source_evidence_refs": ["HIT-003"],
+      "event_cluster_refs": ["CLUSTER-001"]
+    },
+    {
+      "candidate_id": "CAND-002",
+      "title": "Marvel Tōkon: Fighting Souls gets new PC patch as game launch goes badly",
+      "status": "EDITORIAL_CANDIDATE",
+      "editorial_grade": "B",
+      "editorial_pass": true,
+      "source_evidence_refs": ["HIT-018"],
+      "event_cluster_refs": ["CLUSTER-004"]
+    }
+  ],
+  "fact_set": [
+    {
+      "fact_id": "FACT-001",
+      "candidate_id": "CAND-001",
+      "entity_ref": "Mario 3 world record",
+      "criticality": "CRITICAL",
+      "candidate_claim": "A new Mario 3 world record was achieved and reported on YouTube",
+      "evidence_refs": ["HIT-003"]
+    },
+    {
+      "fact_id": "FACT-002",
+      "candidate_id": "CAND-002",
+      "entity_ref": "Marvel Tōkon PC patch",
+      "criticality": "CRITICAL",
+      "candidate_claim": "Marvel Tōkon: Fighting Souls received a new PC patch after a badly received launch",
+      "evidence_refs": ["HIT-018"]
+    }
+  ],
+  "freshness_assessment": {
+    "assessments": [
+      {
+        "fact_id": "FACT-001",
+        "freshness_status": "UNCHANGED",
+        "frozen_claim": "A new Mario 3 world record was achieved and reported on YouTube",
+        "source_status": "AVAILABLE",
+        "primary_evidence_ref": "HIT-003",
+        "notes": "No materially new information found during directed check.",
+        "checked_at": "2026-08-15T07:00:00Z"
+      },
+      {
+        "fact_id": "FACT-002",
+        "freshness_status": "UNCHANGED",
+        "frozen_claim": "Marvel Tōkon: Fighting Souls received a new PC patch after a badly received launch",
+        "source_status": "AVAILABLE",
+        "primary_evidence_ref": "HIT-018",
+        "notes": "No materially new information found during directed check.",
+        "checked_at": "2026-08-15T07:00:00Z"
+      }
+    ]
+  },
+  "episode_state": {
+    "state": "PLAN_APPROVED"
+  }
+}

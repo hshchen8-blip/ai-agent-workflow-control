@@ -1,0 +1,96 @@
+{
+  "mode": "PRODUCTION_MODE",
+  "episode_id": "ep_real06_production",
+  "approved_episode_plan": {
+    "contract_version": "1.0.0",
+    "episode_id": "ep_real06_production",
+    "approved_plan_id": "plan_real06_prod_01",
+    "revision": 1,
+    "selected_proposal_ref": "prop_real06_01",
+    "format": "DUAL_TOPIC",
+    "topics": [
+      {"candidate_id": "CAND-001", "role": "ANCHOR", "order": 1, "target_seconds": 90},
+      {"candidate_id": "CAND-002", "role": "SECONDARY", "order": 2, "target_seconds": 65}
+    ],
+    "angle": "Contrast extreme player Mainy with a launch attempting to recover through a patch",
+    "opening_hook_strategy": "Open on the Mario record's strongest immediate result before unpacking the feat",
+    "transition_strategy": "Reverse from a player controlling the game at an extreme level to a game launch struggling to restore control",
+    "duration_budget_sec": 180,
+    "approval": {
+      "decision": "APPROVED",
+      "approved_by": "project_owner",
+      "approved_at": "2026-08-15T08:00:00Z",
+      "approval_scope": "editorial plan approval only; not a factual freshness endorsement"
+    },
+    "plan_freeze_status": "FROZEN"
+  },
+  "fact_freeze": {
+    "contract_version": "1.0.0",
+    "framework_version": "1.0",
+    "episode_id": "ep_real06_production",
+    "fact_freeze_id": "freeze_real06_prod_01",
+    "revision": 1,
+    "approved_plan_ref": "plan_real06_prod_01",
+    "checked_at": "2026-08-15T08:20:00Z",
+    "freeze_status": "NEEDS_REVIEW",
+    "facts": [
+      {
+        "fact_id": "FACT-001",
+        "candidate_id": "CAND-001",
+        "criticality": "CRITICAL",
+        "candidate_claim": "A new Mario 3 world record was achieved and reported on YouTube",
+        "frozen_claim": "The Super Mario Bros. 3 Any% world record stands at 3:00 by Kuto1k (wrong-warp route) and remains the current record as of 2026-08-15, demonstrating extreme player Mainy.",
+        "freshness_status": "MINOR_UPDATE",
+        "material_change": false,
+        "evidence_refs": ["HIT-003", "LIVE-SRC-001"],
+        "source_status": "AVAILABLE",
+        "checked_at": "2026-08-15T08:20:00Z",
+        "freeze_status": "NEEDS_REVIEW",
+        "immutable_after_freeze": false,
+        "entity_ref": "Mario 3 world record",
+        "trigger_status": "TRIGGER_INVALIDATED",
+        "trigger_materiality": false,
+        "trigger_evidence_refs": ["LIVE-SRC-001"],
+        "trigger_reasoning_summary": "候选 trigger 声称「新纪录事件」；当前 primary evidence 仅支持「当前纪录存在」，不支持 trigger 时间附近发生新纪录事件，因此当前事件 Trigger 已失效。",
+        "primary_evidence_ref": "LIVE-SRC-001",
+        "notes": "Candidate framed the record as 'new'; current primary evidence confirms a standing record but does not support a freshly-set 'new' record."
+      },
+      {
+        "fact_id": "FACT-002",
+        "candidate_id": "CAND-002",
+        "criticality": "CRITICAL",
+        "candidate_claim": "Marvel Tōkon: Fighting Souls received a new PC patch after a badly received launch",
+        "frozen_claim": "Marvel Tōkon: Fighting Souls launched on PC and PS5 on 2026-08-06 and received its first big PC patch in August 2026 that mostly fixed launch performance issues after a badly received launch.",
+        "freshness_status": "CONFIRMED_NEWER",
+        "material_change": false,
+        "evidence_refs": ["HIT-018", "LIVE-SRC-002", "LIVE-SRC-003"],
+        "source_status": "AVAILABLE",
+        "checked_at": "2026-08-15T08:20:00Z",
+        "freeze_status": "FROZEN",
+        "immutable_after_freeze": true,
+        "entity_ref": "Marvel Tōkon PC patch",
+        "trigger_status": "TRIGGER_REFINED",
+        "trigger_materiality": false,
+        "trigger_evidence_refs": ["LIVE-SRC-002", "LIVE-SRC-003"],
+        "trigger_reasoning_summary": "候选 trigger 得到官方与高可信来源确认，Trigger 仍成立，仅被精化。",
+        "primary_evidence_ref": "LIVE-SRC-002",
+        "notes": "PC Gamer confirms the first big PC patch fixed most performance woes."
+      }
+    ],
+    "blocking_facts": ["FACT-001"],
+    "warnings": [
+      "FACT-001: TRIGGER_INVALIDATED; automatic freeze is forbidden. Human editorial re-approval is required."
+    ],
+    "state_handoff": {
+      "from": "PLAN_APPROVED",
+      "to": "NEEDS_REVIEW",
+      "actor": "AGENT",
+      "guard": "human_judgment_required",
+      "stop_after_handoff": true
+    }
+  },
+  "episode_state": {
+    "episode_id": "ep_real06_production",
+    "state": "NEEDS_REVIEW"
+  }
+}

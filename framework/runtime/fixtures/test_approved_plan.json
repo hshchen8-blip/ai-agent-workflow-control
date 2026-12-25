@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0.0",
+  "episode_id": "ep_real06_offline_compat",
+  "approved_plan_id": "plan_real06_test",
+  "revision": 1,
+  "selected_proposal_ref": "prop_real06_01",
+  "format": "DUAL_TOPIC",
+  "topics": [
+    {"candidate_id": "CAND-001", "role": "ANCHOR", "order": 1, "target_seconds": 90},
+    {"candidate_id": "CAND-002", "role": "SECONDARY", "order": 2, "target_seconds": 65}
+  ],
+  "angle": "Contrast extreme player Mainy with a launch attempting to recover through a patch",
+  "opening_hook_strategy": "Open on the Mario record's strongest immediate result before unpacking the feat",
+  "transition_strategy": "Reverse from a player controlling the game at an extreme level to a game launch struggling to restore control",
+  "duration_budget_sec": 180,
+  "approval": {
+    "decision": "APPROVED",
+    "approved_by": "TEST_FIXTURE",
+    "approved_at": "2026-08-15T06:30:00Z"
+  },
+  "plan_freeze_status": "FROZEN"
+}

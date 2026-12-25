@@ -1,0 +1,26 @@
+{
+  "skills": 24,
+  "workingHours": 49,
+  "decodePassed": 6,
+  "voices": 51,
+  "episodes": 6,
+  "mvs": 8,
+  "stages": 25,
+  "gates": 11,
+  "lapsed": 7,
+  "render": {
+    "frames": 1625,
+    "baseline": 9408
+  },
+  "patch": {
+    "frames": 162,
+    "total": 6017
+  },
+  "release": {
+    "date": "2026-11-10",
+    "tasks": 16,
+    "videos": 18,
+    "platforms": 6,
+    "views": 9889
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "pipeline_version": "1.0.1",
+  "note": "Stage graph after FACT_FREEZE (deps / gates / resources) is owned by scripts/plan_parallel_work.py STAGES; this file adds upstream stages, output slots, validators, routes and gate bindings. Paths are project-root relative. {STAGE.slot} resolves to a submitted output; {RUN} is the run directory; {ROOT} the project root.",
+  "upstream_stages": [
+    {
+      "id": "COLLECTION",
+      "deps": [],
+      "gates": [],
+      "resources": [
+        "CPU_LIGHT",
+        "REMOTE"
+      ]
+    },
+    {
+      "id": "PLANNING",
+      "deps": [
+        "COLLECTION"
+      ],
+      "gates": [],
+      "resources": [
+        "CPU_LIGHT"
+      ]
+    },
+    {
+      "id": "FACT_FREEZE",
+      "deps": [
+        "PLANNING"
+      ],
+      "gates": [
+        "PLAN_APPROVAL"
+      ],
+      "resources": [
+        "CPU_LIGHT"
+      ]
+    }
+  ],
+  "gates": {
+    "PLAN_APPROVAL": {
+      "reviews": [
+        "PLANNING"
+      ],
+      "framework_gate": "EPISODE_SELECTION"
+    },
+    "SCRIPT_APPROVAL": {
+      "reviews": [
+        "SCRIPT"
+      ],
+      "framework_gate": "SCRIPT_APPROVAL"
+    },
+    "TITLE_CONFIRMED": {
+      "reviews": [
+        "SCRIPT"
+      ]
+    },
+    "VOICE_APPROVAL": {
+      "reviews": [
+        "VOICE"
+      ]
+    },
+    "VISUAL_APPROVAL": {
+      "reviews": [
+        "VISUAL_PLAN"
+      ]
+    },
+    "LYRICS_APPROVAL": {
+      "reviews": [
+        "LYRICS"
+      ]
+    },
+    "SONG_REQUEST_APPROVAL": {
+      "reviews": [
+        "LYRICS"
+      ],
+      "note": "具体付费生成请求/费用授权"
+    },
+    "SONG_SELECTION": {
+      "reviews": [
+        "SONG_GENERATE"
+      ]
+    },
+    "PROGRAM_APPROVAL": {
+      "reviews": [
+        "QC"
+      ],
+      "framework_gate": "REVIEW_RESOLUTION"
+    },
+    "COVER_APPROVAL": {
+      "reviews": [
+        "COVER"
+      ]
+    },
+    "COPY_APPROVAL": {
+      "reviews": [
+        "COPY_FINAL"
+      ]
+    }
+  },
+  "stages": {
+    "COLLECTION": {
+      "route": "skills/collect-information/SKILL.md",
+      "required_slots": [
+        "candidates"
+      ],
+      "validators": []
+    },
+    "PLANNING": {
+      "route": "skills/plan-episode/SKILL.md",
+      "required_slots": [
+        "planner_input",
+        "episode_proposals"
+      ],
+      "validators": [
+        {
+          "id": "validate_planner",
+          "argv": [
+            "{PY}",
+            "skills/plan-episode/scripts/validate_planner.py",
+            "{PLANNING.planner_input}",
+            "{PLANNING.episode_proposals}"
+          ]
+        }
+      ]
+    },
+    "FACT_FREEZE": {
+      "route": "framework/runtime/fact_freeze.py（输入bundle由主模型按批准计划组装）",
+      "required_slots": [
+        "approved_plan",
+        "fact_freeze",
+        "script_production_input"
+      ],
+      "validators": [
+        {
+          "id": "validate_fact_freeze",
+          "argv": [
+            "{PY}",
+            "framework/runtime/validate_fact_freeze.py",
+            "{FACT_FREEZE.fact_freeze}"
+          ]
+        }
+      ]
+    },
+    "SCRIPT": {
+      "route": "skills/write-script（非公開）",
+      "required_slots": [
+        "script_package"
+      ],
+      "validators": [
+        {
+          "id": "validate_script_package",
+          "argv": [
+            "{PY}",
+            "tools/script_checks/scripts/validate_script_production.py",
+            "package",
+            "--input",
+            "{FACT_FREEZE.script_production_input}",
+            "--package",
+            "{SCRIPT.script_package}"
+          ]
+        },
+        {
+          "id": "check_script_review",
+          "argv": [
+            "{PY}",
+            "tools/script_checks/scripts/check_script_review.py",
+            "--script",
+            "{SCRIPT.script_package}",
+            "--review",
+            "{SCRIPT.review}",
+            "--out",
+            "{RUN}/checks/check_script_review.json"
+          ]
+        }
+      ]
+    },
+    "VOICE": {
+      "route": "skills/generate-voice/SKILL.md",
+      "required_slots": [
+        "voice_timing",
+        "episode_audio"
+      ],
+      "validators": []
+    },
+    "DIRECTOR": {
+      "route": "skills/direct-performance/SKILL.md",
+      "required_slots": [
+        "performance_plan"
+      ],
+      "validators": []
+    },
+    "BLENDER_ASSEMBLY": {
+      "route": "HOST_A_/HOST_B_Handkey_Motion 手工动作工具 README；候选工程须从当前 master 复制",
+      "required_slots": [
+        "scene_blend"
+      ],
+      "validators": []
+    },
+    "PRE_RENDER": {
+      "route": "本 Skill scripts/preflight.py --selection + PRE_RENDER_CHECK（EXIT_CONTINUITY、30fps/32spp/RT/FastGI）",
+      "required_slots": [
+        "selection",
+        "pre_render_check"
+      ],
+      "validators": [
+        {
+          "id": "preflight_selection",
+          "argv": [
+            "{PY}",
+            "skills/produce-episode/scripts/preflight.py",
+            "--root",
+            "{ROOT}",
+            "--selection",
+            "{PRE_RENDER.selection}",
+            "--out",
+            "outputs/Production_Test/readiness_{EPISODE}.json"
+          ]
+        },
+        {
+          "id": "camera_render_plan",
+          "argv": [
+            "{PY}",
+            "{ROOT}/tools/camera_render/camera_contract.py",
+            "check-pre-render",
+            "--check",
+            "{PRE_RENDER.pre_render_check}"
+          ]
+        }
+      ]
+    },
+    "BLENDER_RENDER": {
+      "route": "camera_render/blender_render_shot.py；按机位底板/前景作业与实际相机/剔除收据，launch后台执行",
+      "required_slots": [
+        "frames_dir"
+      ],
+      "validators": [
+        {
+          "id": "camera_render_receipts",
+          "argv": [
+            "{PY}",
+            "{ROOT}/tools/camera_render/camera_contract.py",
+            "check-receipts",
+            "--frames",
+            "{BLENDER_RENDER.frames_dir}"
+          ]
+        }
+      ]
+    },
+    "VISUAL_PLAN": {
+      "route": "skills/source-visuals/SKILL.md",
+      "required_slots": [
+        "visual_manifest"
+      ],
+      "validators": [
+        {
+          "id": "validate_visual_assets",
+          "argv": [
+            "{PY}",
+            "skills/source-visuals/scripts/validate_visual_assets.py",
+            "--manifest",
+            "{VISUAL_PLAN.visual_manifest}",
+            "--script-package",
+            "{SCRIPT.script_package}",
+            "--fact-freeze",
+            "{FACT_FREEZE.fact_freeze}"
+          ]
+        }
+      ]
+    },
+    "VISUAL_RENDER": {
+      "route": "source-visuals/scripts/build_material_reel.py",
+      "required_slots": [
+        "material_reel"
+      ],
+      "validators": []
+    },
+    "LYRICS": {
+      "route": "skills/write-lyrics/SKILL.md",
+      "required_slots": [
+        "lyrics_package"
+      ],
+      "validators": [
+        {
+          "id": "validate_lyrics_package",
+          "argv": [
+            "{PY}",
+            "skills/write-lyrics/scripts/validate_lyrics_package.py",
+            "{LYRICS.lyrics_package}"
+          ]
+        }
+      ]
+    },
+    "SONG_GENERATE": {
+      "route": "write-lyrics（付费请求须 SONG_REQUEST_APPROVAL）",
+      "required_slots": [
+        "song_candidates"
+      ],
+      "validators": []
+    },
+    "SONG_ALIGN": {
+      "route": "skills/analyze-song-roles/SKILL.md",
+      "required_slots": [
+        "song_roles"
+      ],
+      "validators": []
+    },
+    "MG_PLAN": {
+      "route": "skills/lyric-mg/SKILL.md（validate / smoke）",
+      "required_slots": [
+        "mg_score"
+      ],
+      "validators": []
+    },
+    "MG_RENDER": {
+      "route": "lyric-mg（qa_render + 全片渲染）",
+      "required_slots": [
+        "mg_video"
+      ],
+      "validators": []
+    },
+    "SUBTITLE_PACKAGE": {
+      "route": "tools/episode_assembly/build_subtitles.py 等",
+      "required_slots": [
+        "subtitles"
+      ],
+      "validators": []
+    },
+    "AUDIO_PREP": {
+      "route": "assemble-episode 音频分轨准备",
+      "required_slots": [
+        "audio_stems"
+      ],
+      "validators": []
+    },
+    "AUDIO_MIX": {
+      "route": "episode_assembly/build_sfx_mix.py + audio_mix_audit.py",
+      "required_slots": [
+        "audio_mix"
+      ],
+      "validators": []
+    },
+    "COVER": {
+      "route": "skills/generate-cover/SKILL.md",
+      "required_slots": [
+        "cover_16x9",
+        "cover_4x3"
+      ],
+      "validators": []
+    },
+    "COPY_DRAFT": {
+      "route": "skills/publish-episode/SKILL.md（文案草案）",
+      "required_slots": [
+        "copy_draft"
+      ],
+      "validators": []
+    },
+    "ASSEMBLY": {
+      "route": "skills/assemble-episode/SKILL.md；render_edit.py",
+      "required_slots": [
+        "episode_video",
+        "edit_plan"
+      ],
+      "validators": []
+    },
+    "QC": {
+      "route": "episode_assembly/qc_edit.py + PIPELINE_CONTRACTS QC 维度",
+      "required_slots": [
+        "qc_report"
+      ],
+      "validators": []
+    },
+    "COPY_FINAL": {
+      "route": "publish-episode（章节时间戳在最终剪辑锁定后生成）",
+      "required_slots": [
+        "copy_final"
+      ],
+      "validators": []
+    },
+    "DELIVERY": {
+      "route": "release_control/ledger.py prepare/validate；发布另授权",
+      "required_slots": [
+        "delivery_packet"
+      ],
+      "validators": []
+    }
+  }
+}

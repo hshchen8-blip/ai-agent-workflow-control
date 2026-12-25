@@ -1,0 +1,22 @@
+{
+  "assessments": [
+    {
+      "fact_id": "FACT-001",
+      "freshness_status": "UNCHANGED",
+      "frozen_claim": "A new Mario 3 world record was achieved and reported on YouTube",
+      "source_status": "AVAILABLE",
+      "primary_evidence_ref": "HIT-003",
+      "notes": "No materially new information.",
+      "checked_at": "2026-08-15T07:00:00Z"
+    },
+    {
+      "fact_id": "FACT-002",
+      "freshness_status": "MATERIAL_CHANGE",
+      "frozen_claim": "Marvel Tōkon: Fighting Souls patch was reverted after the fix introduced a new blocker",
+      "source_status": "AVAILABLE",
+      "primary_evidence_ref": "HIT-018",
+      "notes": "The launch-recovery framing is no longer supported; patch was reverted.",
+      "checked_at": "2026-08-15T07:00:00Z"
+    }
+  ]
+}

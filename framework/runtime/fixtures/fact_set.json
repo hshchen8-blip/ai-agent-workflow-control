@@ -1,0 +1,18 @@
+[
+  {
+    "fact_id": "FACT-001",
+    "candidate_id": "CAND-001",
+    "entity_ref": "Mario 3 world record",
+    "criticality": "CRITICAL",
+    "candidate_claim": "A new Mario 3 world record was achieved and reported on YouTube",
+    "evidence_refs": ["HIT-003"]
+  },
+  {
+    "fact_id": "FACT-002",
+    "candidate_id": "CAND-002",
+    "entity_ref": "Marvel Tōkon PC patch",
+    "criticality": "CRITICAL",
+    "candidate_claim": "Marvel Tōkon: Fighting Souls received a new PC patch after a badly received launch",
+    "evidence_refs": ["HIT-018"]
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/script-production-input-v1.0.json",
+  "title": "Script Production Input v1.0",
+  "description": "script_checks 正式 Production Mode 的输入信封。嵌套的 approved_episode_plan / fact_freeze / episode_state 分别对齐 Framework 既有 contract（ApprovedEpisodePlan、FactFreeze、EpisodeState），此处只约束生产信封，不重复定义上游对象。",
+  "type": "object",
+  "required": ["mode", "episode_id", "approved_episode_plan", "fact_freeze", "episode_state"],
+  "properties": {
+    "mode": {
+      "const": "PRODUCTION_MODE",
+      "description": "本 schema 仅约束正式生产模式；FALLBACK_MODE 不经过此信封。"
+    },
+    "episode_id": {"type": "string", "minLength": 1},
+    "approved_episode_plan": {
+      "type": "object",
+      "description": "对齐 ApprovedEpisodePlan contract（PIPELINE_CONTRACTS §4）。",
+      "required": ["contract_version", "episode_id", "approved_plan_id", "selected_proposal_ref", "format", "topics", "approval", "plan_freeze_status"],
+      "properties": {
+        "contract_version": {"const": "1.0.0"},
+        "episode_id": {"type": "string", "minLength": 1},
+        "approved_plan_id": {"type": "string", "minLength": 1},
+        "selected_proposal_ref": {"type": "string", "minLength": 1},
+        "format": {"enum": ["SINGLE_FOCUS", "DUAL_TOPIC", "TRIPLE_HIT", "MICRO_ROUNDUP"]},
+        "topics": {"type": "array", "minItems": 1},
+        "approval": {"type": "object", "required": ["decision", "approved_by"], "properties": {"decision": {"const": "APPROVED"}, "approved_by": {"type": "string", "minLength": 1}}},
+        "plan_freeze_status": {"const": "FROZEN"}
+      }
+    },
+    "fact_freeze": {
+      "type": "object",
+      "description": "对齐 FactFreeze contract（PIPELINE_CONTRACTS §5）。",
+      "required": ["contract_version", "episode_id", "fact_freeze_id", "approved_plan_ref", "freeze_status", "facts", "blocking_facts"],
+      "properties": {
+        "contract_version": {"const": "1.0.0"},
+        "episode_id": {"type": "string", "minLength": 1},
+        "fact_freeze_id": {"type": "string", "minLength": 1},
+        "approved_plan_ref": {"type": "string", "minLength": 1},
+        "freeze_status": {"const": "FROZEN"},
+        "facts": {"type": "array", "minItems": 1},
+        "blocking_facts": {"type": "array", "maxItems": 0}
+      }
+    },
+    "episode_state": {
+      "type": "object",
+      "description": "对齐 EpisodeState contract（PIPELINE_CONTRACTS §9）的最小事实投影。",
+      "required": ["episode_id", "state"],
+      "properties": {
+        "episode_id": {"type": "string", "minLength": 1},
+        "state": {"const": "FACT_FROZEN"}
+      }
+    },
+    "language": {"type": "string"},
+    "locale": {"type": "string"},
+    "target_duration": {"type": "number", "exclusiveMinimum": 0},
+    "production_constraints": {"type": "object"},
+    "character_override": {"type": "object"},
+    "delivery_requirements": {"type": "object"}
+  },
+  "additionalProperties": false
+}

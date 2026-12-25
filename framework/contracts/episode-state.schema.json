@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/framework/v1/episode-state.schema.json",
+  "title": "Episode State v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "episode_id", "framework_version", "state", "previous_state", "created_at", "updated_at", "candidate_refs", "proposal_refs", "approved_plan_ref", "fact_freeze_ref", "script_ref", "production_plan_ref", "qc_ref", "blocked_reason", "review_required", "last_transition"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "episode_id": {"type": "string", "minLength": 1},
+    "framework_version": {"const": "1.0"},
+    "state": {"$ref": "#/$defs/state"},
+    "previous_state": {"anyOf": [{"$ref": "#/$defs/state"}, {"type": "null"}]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "candidate_refs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/ref"}},
+    "proposal_refs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/ref"}},
+    "approved_plan_ref": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+    "fact_freeze_ref": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+    "script_ref": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+    "production_plan_ref": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+    "qc_ref": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+    "blocked_reason": {"type": ["string", "null"]},
+    "review_required": {"type": "boolean"},
+    "last_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transition_id", "from", "to", "actor", "at", "evidence_refs"],
+      "properties": {
+        "transition_id": {"type": "string", "minLength": 1},
+        "from": {"anyOf": [{"$ref": "#/$defs/state"}, {"type": "null"}]},
+        "to": {"$ref": "#/$defs/state"},
+        "actor": {"enum": ["SYSTEM", "AGENT", "HUMAN", "EXTERNAL_TOOL"]},
+        "at": {"type": "string", "format": "date-time"},
+        "evidence_refs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/ref"}},
+        "reason": {"type": "string"}
+      }
+    },
+    "metadata": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"state": {"const": "DISCOVERY"}}}, "then": {"properties": {"previous_state": {"type": "null"}}}},
+    {"if": {"properties": {"state": {"const": "BLOCKED"}}}, "then": {"properties": {"blocked_reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"state": {"const": "NEEDS_REVIEW"}}}, "then": {"properties": {"review_required": {"const": true}}}},
+    {"if": {"properties": {"state": {"enum": ["CANDIDATE_READY", "PLANNING", "AWAITING_HUMAN_SELECTION", "PLAN_APPROVED", "FACT_FROZEN", "SCRIPTING", "SCRIPT_APPROVED", "ASSET_PREP", "RENDERING", "QC", "READY_TO_PUBLISH", "PUBLISHED", "QC_FAILED", "STALE_FACTS"]}}}, "then": {"properties": {"candidate_refs": {"minItems": 1}}}},
+    {"if": {"properties": {"state": {"enum": ["AWAITING_HUMAN_SELECTION", "PLAN_APPROVED", "FACT_FROZEN", "SCRIPTING", "SCRIPT_APPROVED", "ASSET_PREP", "RENDERING", "QC", "READY_TO_PUBLISH", "PUBLISHED", "QC_FAILED", "STALE_FACTS"]}}}, "then": {"properties": {"proposal_refs": {"minItems": 1}}}},
+    {"if": {"properties": {"state": {"enum": ["PLAN_APPROVED", "FACT_FROZEN", "SCRIPTING", "SCRIPT_APPROVED", "ASSET_PREP", "RENDERING", "QC", "READY_TO_PUBLISH", "PUBLISHED", "QC_FAILED", "STALE_FACTS"]}}}, "then": {"properties": {"approved_plan_ref": {"$ref": "#/$defs/ref"}}}},
+    {"if": {"properties": {"state": {"enum": ["FACT_FROZEN", "SCRIPTING", "SCRIPT_APPROVED", "ASSET_PREP", "RENDERING", "QC", "READY_TO_PUBLISH", "PUBLISHED", "QC_FAILED"]}}}, "then": {"properties": {"fact_freeze_ref": {"$ref": "#/$defs/ref"}}}},
+    {"if": {"properties": {"state": {"enum": ["SCRIPT_APPROVED", "ASSET_PREP", "RENDERING", "QC", "READY_TO_PUBLISH", "PUBLISHED", "QC_FAILED"]}}}, "then": {"properties": {"script_ref": {"$ref": "#/$defs/ref"}}}},
+    {"if": {"properties": {"state": {"enum": ["RENDERING", "QC", "READY_TO_PUBLISH", "PUBLISHED", "QC_FAILED"]}}}, "then": {"properties": {"production_plan_ref": {"$ref": "#/$defs/ref"}}}},
+    {"if": {"properties": {"state": {"enum": ["READY_TO_PUBLISH", "PUBLISHED"]}}}, "then": {"properties": {"qc_ref": {"$ref": "#/$defs/ref"}}}}
+  ],
+  "$defs": {
+    "ref": {"type": "string", "minLength": 1},
+    "state": {"enum": ["DISCOVERY", "CANDIDATE_READY", "PLANNING", "AWAITING_HUMAN_SELECTION", "PLAN_APPROVED", "FACT_FROZEN", "SCRIPTING", "SCRIPT_APPROVED", "ASSET_PREP", "RENDERING", "QC", "READY_TO_PUBLISH", "PUBLISHED", "BLOCKED", "NEEDS_REVIEW", "QC_FAILED", "STALE_FACTS"]}
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "candidate_id": "CAND-001",
+    "title": "New Mario 3 world record is insane...",
+    "editorial_state": "EDITORIAL_CANDIDATE",
+    "editorial_grade": "B",
+    "editorial_pass": true,
+    "status": "EDITORIAL_CANDIDATE",
+    "current_trigger": {
+      "hit_id": "HIT-003",
+      "url": "https://www.youtube.com/watch?v=O7dB7ijEWUs",
+      "at": "2026-04-21T18:22:43+00:00",
+      "evidence": "New Mario 3 world record is insane..."
+    },
+    "source_evidence_refs": ["HIT-003"],
+    "event_cluster_refs": ["CLUSTER-001"]
+  },
+  {
+    "candidate_id": "CAND-002",
+    "title": "Marvel Tōkon: Fighting Souls gets new PC patch as game launch goes badly",
+    "editorial_state": "EDITORIAL_CANDIDATE",
+    "editorial_grade": "B",
+    "editorial_pass": true,
+    "status": "EDITORIAL_CANDIDATE",
+    "current_trigger": {
+      "hit_id": "HIT-018",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6a7ff23b8c8e477689f23aff83264288&url=https%3a%2f%2fwww.msn.com%2fen-ca%2fnews%2fworld%2fmarvel-t%25C5%258Dkon-fighting-souls-gets-new-pc-patch-as-game-launch-goes-badly%2far-AA29MQlS&c=12329950382939034562&mkt=ja-jp",
+      "at": "2026-08-10T09:49:55+00:00",
+      "evidence": "Marvel Tōkon: Fighting Souls gets new PC patch as game launch goes badly"
+    },
+    "source_evidence_refs": ["HIT-018"],
+    "event_cluster_refs": ["CLUSTER-004"]
+  }
+]

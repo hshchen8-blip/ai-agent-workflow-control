@@ -1,0 +1,88 @@
+{
+  "contract_version": "1.0.0",
+  "framework_version": "1.0",
+  "episode_id": "ep_script_fixture_01",
+  "script_package_id": "script_script_fixture_01",
+  "mode": "PRODUCTION_MODE",
+  "approved_plan_ref": "plan_script_fixture_01",
+  "fact_freeze_ref": "freeze_script_fixture_01",
+  "candidate_refs": ["CAND-001", "CAND-002"],
+  "fact_refs": ["FACT-001", "FACT-002"],
+  "script_payload_schema": "script_checks/assets/episode.schema.json",
+  "script_payload": {
+    "episode": {
+      "id": "ep_script_fixture_01",
+      "script_skill_version": "1.0.0",
+      "status": "draft",
+      "config": {
+        "target_dialogue_duration_sec": 180,
+        "preferred_tolerance_sec": 15,
+        "topic_mode": "DUAL_TOPIC",
+        "target_locales": ["zh-CN"]
+      },
+      "source": {
+        "information_cutoff": {"date": "2026-08-15", "timezone": "Asia/Tokyo"},
+        "sources": [
+          {"source_id": "SRC-001", "title": "Test source one"},
+          {"source_id": "SRC-002", "title": "Test source two"},
+          {"source_id": "SRC-003", "title": "Test source three"}
+        ]
+      },
+      "facts": [
+        {"fact_id": "FACT-001", "source_id": "SRC-001", "claim": "The record stands at 3:00 by Kuto1k and remains the current record as of 2026-08-15.", "fact_status": "CONFIRMED", "fact_priority": "MUST"},
+        {"fact_id": "FACT-002", "source_id": "SRC-002", "claim": "The game launched on 2026-08-06 and its first big patch mostly fixed launch performance issues.", "fact_status": "CONFIRMED", "fact_priority": "MUST"}
+      ],
+      "topics": [
+        {"id": "CAND-001", "role": "ANCHOR", "exit_when": "core fact and reaction complete"},
+        {"id": "CAND-002", "role": "SECONDARY", "exit_when": "core fact and reaction complete"}
+      ],
+      "beats": [
+        {
+          "id": "beat_01",
+          "topic_id": "CAND-001",
+          "beat_type": "dialogue",
+          "speaker": "HOST_A",
+          "function": "INFO",
+          "semantic_intent": "introduce verified result",
+          "fact_refs": ["FACT-001"],
+          "locales": {
+            "zh-CN": {
+              "Main_text": "纪录现在停在 3:00。",
+              "voice_text": "纪录现在停在 3:00。",
+              "subtitle_text": "纪录现在停在 3:00。"
+            }
+          }
+        },
+        {
+          "id": "beat_02",
+          "topic_id": "CAND-002",
+          "beat_type": "dialogue",
+          "speaker": "HOST_B",
+          "function": "INFO",
+          "semantic_intent": "introduce the patch recovery",
+          "fact_refs": ["FACT-002"],
+          "locales": {
+            "zh-CN": {
+              "Main_text": "8 月 6 日上线，首个大补丁大部分修好了性能问题。",
+              "voice_text": "八月六日上线，首个大补丁大部分修好了性能问题。",
+              "subtitle_text": "8月6日上线，首个大补丁大部分修好了性能问题。"
+            }
+          }
+        }
+      ],
+      "director_summary": {"note": "测试夹具导演摘要"},
+      "episode_fingerprint": {"note": "测试夹具指纹"}
+    }
+  },
+  "created_at": "2026-08-15T10:10:00Z",
+  "validation": {"schema": "PASS", "reference_closure": "PASS"},
+  "recommended_status": "draft",
+  "handoff": {
+    "from_state": "SCRIPTING",
+    "to_state": "SCRIPT_APPROVED",
+    "actor": "HUMAN",
+    "requires_human_approval": true,
+    "stop_after_handoff": true,
+    "script_package_ref": "script_script_fixture_01"
+  }
+}

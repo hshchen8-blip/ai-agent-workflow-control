@@ -1,0 +1,22 @@
+{
+  "assessments": [
+    {
+      "fact_id": "FACT-001",
+      "freshness_status": "CONFIRMED_NEWER",
+      "frozen_claim": "The Mario 3 world record was confirmed on YouTube and re-verified with an exact timestamp",
+      "source_status": "AVAILABLE",
+      "primary_evidence_ref": "HIT-003",
+      "notes": "Newer official confirmation adds precision without changing meaning.",
+      "checked_at": "2026-08-15T07:00:00Z"
+    },
+    {
+      "fact_id": "FACT-002",
+      "freshness_status": "CONFIRMED_NEWER",
+      "frozen_claim": "Marvel Tōkon: Fighting Souls shipped a new PC patch after a badly received launch, confirmed by the same patch report",
+      "source_status": "AVAILABLE",
+      "primary_evidence_ref": "HIT-018",
+      "notes": "Newer confirmation adds precision without changing meaning.",
+      "checked_at": "2026-08-15T07:00:00Z"
+    }
+  ]
+}

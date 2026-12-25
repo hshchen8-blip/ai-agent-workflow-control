@@ -1,10 +1,10 @@
 # AI エージェント工程管理システム
 
-[English](README.en.md)
+**[紹介ページを見る](https://hshchen8-blip.github.io/ai-agent-workflow-control/)**　[English](README.en.md)
 
 複数の AI エージェントとツールが進める作業を、工程の順序、検査、人の承認、変更時の失効で管理するシステムです。動画を生成する AI モデルではありません。一人で設計、開発した個人プロジェクトから、設計の要点が分かる部分を抜き出しました。
 
-[![制作した番組のカバー画像](showcase/assets/cover.jpg)](https://www.youtube.com/watch?v=RFxrKgq0-Yk)
+[![制作した番組のカバー画像](docs/assets/cover.jpg)](https://www.youtube.com/watch?v=RFxrKgq0-Yk)
 
 実例として、日本語、英語、中国語のゲーム番組と MV の制作に使い、約 2 日（実働）で完成させました。企画から公開準備までの作業は AI が行い、人は確認と承認だけを行っています。画像から、完成した番組（YouTube、日本語版）を見られます。
 
@@ -28,13 +28,7 @@ AI を使った開発の力を、実践で伸ばすためです。小さな試�
 
 ## 動かす
 
-必要なものは Python 3.12 です。紹介ページは標準ライブラリだけで動きます。
-
-```
-python -X utf8 showcase/server.py --open
-```
-
-テストの実行には、追加のパッケージを使います。
+Python 3.12 でテストを実行できます。
 
 ```
 pip install -r requirements-dev.txt
@@ -47,7 +41,7 @@ python -X utf8 -m pytest
 framework/    制作状態の定義、情報の確定
 skills/       AI の作業手順と、工程を管理するプログラム
 tools/        台本の検査、レンダリングの管理、音声の長さ合わせ、公開の管理
-showcase/     紹介ページ
+docs/         紹介ページ
 ```
 
 ## 含めていないもの

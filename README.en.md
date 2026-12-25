@@ -1,10 +1,10 @@
 # AI agent workflow control
 
-[日本語](README.md)
+**[View the showcase page](https://hshchen8-blip.github.io/ai-agent-workflow-control/)** · [日本語](README.md)
 
 A system that controls work done by several AI agents and tools through stage order, checks, human approval and automatic invalidation. It is not a video generation model. This is an extract from a personal project that I designed and built alone, chosen to show the main design decisions.
 
-[![Cover of an episode made with the system](showcase/assets/cover.jpg)](https://www.youtube.com/watch?v=RFxrKgq0-Yk)
+[![Cover of an episode made with the system](docs/assets/cover.jpg)](https://www.youtube.com/watch?v=RFxrKgq0-Yk)
 
 As a real test, I used it to make a gaming show and music videos in Japanese, English and Chinese in about two working days. AI did the work from planning to release preparation, and a person only reviewed and approved. The image links to the finished episode (YouTube, Japanese).
 
@@ -28,13 +28,7 @@ To grow my AI engineering skills in practice. Small prototypes don't teach you h
 
 ## Run it
 
-You need Python 3.12. The showcase page uses only the standard library.
-
-```
-python -X utf8 showcase/server.py --open
-```
-
-The tests need a few more packages.
+Run the tests with Python 3.12.
 
 ```
 pip install -r requirements-dev.txt
@@ -47,7 +41,7 @@ python -X utf8 -m pytest
 framework/    Production states and fact freezing
 skills/       Procedures for the AI and the stage runner
 tools/        Script checks, render control, voice timing and release control
-showcase/     Showcase page
+docs/         Showcase page
 ```
 
 ## What is not included

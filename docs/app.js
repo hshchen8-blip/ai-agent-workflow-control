@@ -35,7 +35,7 @@ function header(title, description) {
 const videoUrl = "https://www.youtube.com/watch?v=RFxrKgq0-Yk";
 
 function cover() {
-  return `<div class="player"><img src="/assets/cover.jpg" width="1280" height="720" alt="${l("制作した番組のカバー画像", "Cover of an episode made with the system")}">
+  return `<div class="player"><img src="assets/cover.jpg" width="1280" height="720" alt="${l("制作した番組のカバー画像", "Cover of an episode made with the system")}">
     <div class="player-bar"><a class="button" href="${videoUrl}" target="_blank" rel="noopener noreferrer">${
       l("完成した番組を YouTube で見る（日本語版）", "Watch the finished episode on YouTube (Japanese)")}</a></div></div>`;
 }
@@ -178,7 +178,7 @@ function techPage() {
   section(l("承認を自動で失効させるコード", "Code that lapses an approval"), '<pre id="gate-code" tabindex="0"></pre>',
     l("承認したときのファイルのハッシュ値と、今のハッシュ値を比べます。一つでも違えば承認を STALE（失効）にし、後の工程を止めます。",
       "It compares the file hashes stored at approval with the current ones. Any difference marks the approval STALE and stops later stages."));
-  fetch("/api/gate-code").then((response) => {
+  fetch("data/gate_code.txt").then((response) => {
     if (!response.ok) throw new Error("Code unavailable.");
     return response.text();
   }).then((code) => {
@@ -242,12 +242,12 @@ window.addEventListener("hashchange", () => {
   render();
   scrollTo(0, 0);
 });
-fetch("/api/episode").then((response) => {
+fetch("data/episode.json").then((response) => {
   if (!response.ok) throw new Error("Could not load the case study.");
   return response.json();
 }).then((data) => {
   episode = data;
   render();
 }).catch(() => {
-  main.textContent = "データを読み込めませんでした。サーバーを再起動してください。 / Could not load the data. Restart the server.";
+  main.textContent = "データを読み込めませんでした。ページを再読み込みしてください。 / Could not load the data. Reload the page.";
 }).finally(() => main.setAttribute("aria-busy", "false"));

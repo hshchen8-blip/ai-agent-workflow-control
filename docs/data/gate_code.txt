@@ -1,0 +1,11 @@
+for gate, g in self.state["gates"].items():
+    if g["status"] != "APPROVED":
+        continue
+    reviewed = self.pipeline["gates"][gate]["reviews"]
+    current = {}
+    for r in reviewed:
+        current.update(self.outputs_of(r) if self.stage(r)["status"] == "COMPLETE" else {f"{r}.*": None})
+    if current != g["bound"]:
+        g["status"] = "STALE"
+        self.log("GATE_STALE", gate=gate)
+        notes.append(f"{gate} STALE: reviewed outputs changed; needs new human approval")
